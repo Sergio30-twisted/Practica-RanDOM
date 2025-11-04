@@ -19,7 +19,7 @@ const submitBtn = document.querySelector('#submit-btn');
 */
  // TODO Reactivo 1: obtener el título y añadir " — DOM practice"
 
-const maintitle = document.getElementById("titulo");
+const maintitle = document.getElementById("title");
 if (maintitle) {
    maintitle.textContent+='-DOM practice';
 }
@@ -33,7 +33,7 @@ if (maintitle) {
 */
 // TODO Reactivo 2: crear h2 y anexarlo a panel
 const nuevoH2 = document.createElement('h2');
-nuevoH2.textContent = "Lolazoseñal";
+nuevoH2.textContent = "Lista random";
 panel.appendChild(nuevoH2);
 
 
@@ -46,7 +46,7 @@ panel.appendChild(nuevoH2);
 // TODO Reactivo 3: seleccionar input-title y set title + placeholder
 const inputTitle = document.querySelector('#input-title');
 inputTitle.setAttribute('title', 'Titulazo');
-inputTitle.setAttribute('placeholder', 'Caparaconcha afilada');
+inputTitle.setAttribute('placeholder', 'Título');
 
 
 
@@ -122,7 +122,7 @@ const thumbs = document.querySelectorAll('.thumb');
 
 thumbs.forEach((img, index) => {
    img.setAttribute('src', `https://picsum.photos/200?random=${index + 1}`);
-   img.setAttribute('alt', `Imagen random número ${index + 1}`);
+   img.setAttribute('alt', `Imagen random ${index + 1}`);
 });
 
 
@@ -147,65 +147,68 @@ thumbs.forEach(img => {
    - Pista: const clone = templateCard.cloneNode(true); clone.hidden=false; cards.appendChild(clone)
 */
 // TODO Reactivo 10: clonar template, ajustarlo y añadirlo a .cards
-btnCreate = document.querySelector('#btn-create'); // obtén el botón si aún no lo tienes
+const btnCreate = document.querySelector('#btn-create');
 
 btnCreate.addEventListener('click', () => {
-   
-   const clone = templateCard.cloneNode(true);
 
    
+
+   /* Reactivo 10 y 18
+      - Objetivo: Clonar la plantilla .card.template usando cloneNode(true)
+      - Acción: clonar, quitar atributo hidden, cambiar texto, src de la imagen y append al contenedor .cards
+      - Pista: const clone = templateCard.cloneNode(true); clone.hidden=false; cards.appendChild(clone)
+      - Objetivo: Agregar una card cuando se hace click en crear tarjeta (#btn-create)
+      - Acción: tomar los valores de #input-title y #input-description para agregar una nueva card
+      - NOTA: ya está integrado en este mismo listener, no se requiere código extra
+   */
+   const clone = templateCard.cloneNode(true);
    clone.hidden = false;
    clone.classList.remove('template');
 
-   
    const titleValue = document.querySelector('#input-title').value;
    const descValue = document.querySelector('#input-description').value;
 
-   
    clone.querySelector('.card-title').textContent = titleValue || 'Sin título';
    clone.querySelector('.card-desc').textContent = descValue || 'Sin descripción';
 
-   
    const img = clone.querySelector('.card-img');
    img.src = `https://picsum.photos/200?random=${Math.floor(Math.random() * 300)}`;
    img.alt = `Imagen random generada`;
 
    cards.appendChild(clone);
+
+   /* Reactivo 11
+      - Objetivo: Usar classList para añadir la clase 'highlight' a la tarjeta clonada del reactivo 10
+      - Acción: seleccionar la última .card añadida y aplicar classList.add('highlight')
+      - Pista: classList.add("highlight")
+   */
+   clone.classList.add('highlight');
+
+   /* Reactivo 12
+      - Objetivo: Alternar (toggle) la clase 'fiesta' en el botón #btn-create cuando se haga click
+      - Acción: usar addEventListener('click', handler) y e.g. btn.classList.toggle('fiesta')
+      - Pista: querySelector('#btn-create').addEventListener(...)
+   */
+   btnCreate.classList.toggle('fiesta');
 });
-
-
-
-/* Reactivo 11
-   - Objetivo: Usar classList para añadir la clase 'highlight' a la tarjeta clonada del reactivo 10
-   - Acción: seleccionar la última .card añadida y aplicar classList.add('highlight')
-   - Pista: classList.add("highlight")
-*/
-// TODO Reactivo 11: añadir classList.add('highlight') a la última .card
-
-
-
-
-/* Reactivo 12
-   - Objetivo: Alternar (toggle) la clase 'fiesta' en el botón #btn-create cuando se haga click
-   - Acción: usar addEventListener('click', handler) y e.g. btn.classList.toggle('fiesta')
-   - Pista: querySelector('#btn-create').addEventListener(...)
-*/
-// TODO Reactivo 12: añadir listener que haga toggle de la clase 'fiesta' en el botón
-// const btnCreate = document.getElementById("btn-create");
-// btnCreate.addEventListener("click", {} => {
-
-// })
 
 
 
 /* Reactivo 13
    - Objetivo: Usar parentNode: al hacer click en un .delete dentro de una tarjeta,
-              eliminar el nodo padre (la tarjeta) con removeChild o element.remove()
+   eliminar el nodo padre (la tarjeta) con removeChild o element.remove()
    - Acción: delegación: añadir listener a .delete y eliminar la card que corresponda
    - Pista: querySelectorAll(".delete") y btn.parentNode.parentNode
 */
 // TODO Reactivo 13: Eliminar la tarjeta con el evento 'click" de su boton eliminar
-
+cards.addEventListener("click", (e) => {
+   if (e.target.classList.contains("delete")) {
+      const card = e.target.closest(".card"); 
+      if (card) {
+            card.remove(); 
+      }
+   }
+});
 
 
 
@@ -215,7 +218,11 @@ btnCreate.addEventListener('click', () => {
    - Pista: querySelectorAll(...), classList.add(...)
 */
 // TODO Reactivo 14: Añadir 'super-fiesta' a .done
+const doneButtons = document.querySelectorAll(".done");
 
+doneButtons.forEach(btn => {
+   btn.classList.add("super-fiesta");
+});
 
 
 
@@ -225,18 +232,38 @@ btnCreate.addEventListener('click', () => {
    - Pista: createElement('a')
 */
 // TODO Reactivo 15: crear y añadir enlace con setAttribute
+const linksContainer = document.querySelector("#links");
 
+// Crear el elemento <a>
+const newLink = document.createElement("a");
+
+newLink.setAttribute("href", "https://neal.fun/");
+newLink.setAttribute("target", "_blank"); 
+
+newLink.textContent = "Página de jueguitos";
+
+linksContainer.appendChild(newLink);
 
 
 
 /* Reactivo 16
    - Objetivo: Usar innerHTML VS textContent
    - Acción: crear dos divs; uno con innerHTML = '<strong>Hola</strong>' y otro con textContent = '<strong>Hola</strong>'
-    agregarlos a #text y observar la diferencia en el navegador
+   agregarlos a #text y observar la diferencia en el navegador
    - Pista:createElement('div')
 */
 // TODO Reactivo 16: crear dos divs que muestren la diferencia innerHTML / textContent
+const textContainer = document.querySelector("#text");
 
+const divHTML = document.createElement("div");
+const divText = document.createElement("div");
+
+divHTML.innerHTML = "<strong>Hola</strong> con innerHTML";
+
+divText.textContent = "<strong>Hola</strong> con textContent";
+
+textContainer.appendChild(divHTML);
+textContainer.appendChild(divText);
 
 
 
@@ -246,18 +273,12 @@ btnCreate.addEventListener('click', () => {
    - Pista: item.style.backgroundColor = '#123456'; item.style.borderRadius = '12px';
 */
 // TODO Reactivo 17: aplicar estilos inline a la primera tarjeta
+const firstCard = document.querySelector('.card:not(.template)'); // selecciona la primera tarjeta visible
 
-
-
-
-/* Reactivo 18
-   - Objetivo: Agregar una card cuando se hace click en crear tarjeta (#btn-create)
-   - Acción: Agregar addEventListener al boton #btn-create y cada vez que se haga click
-      tome los valores de #input-title e #input-description para agregar una nueva card
-      como en el reactivo Reactivo 10
-   - Pista: document.getElementById("btn-create"), document.getElementById("input-title").value, ...
-*/
-// TODO Reactivo 18: create card
+if (firstCard) {
+   firstCard.style.backgroundColor = '#e5ffe0'; 
+   firstCard.style.borderRadius = '12px';      
+}
 
 
 
@@ -269,7 +290,19 @@ btnCreate.addEventListener('click', () => {
    - Pista: querySelectorAll('.edit'), parecido al Reactivo 13
 */
 // TODO Reactivo 19: set y get de value
+cards.addEventListener('click', (e) => {
 
+   if (e.target.classList.contains('edit')) {
+
+      const card = e.target.closest('.card');
+
+      const titleCard = card.querySelector('.card-title').textContent;
+      const descCard = card.querySelector('.card-desc').textContent;
+
+      document.querySelector('#input-title').value = titleCard;
+      document.querySelector('#input-description').value = descCard;
+   }
+});
 
 
 
@@ -279,7 +312,13 @@ btnCreate.addEventListener('click', () => {
    - Pista: cards.prepend(nuevo) / cards.append(nuevo2)
 */
 // TODO Reactivo 20: usar prepend y append
+const msgTop = document.createElement('div');
+msgTop.textContent = "✨ Esto aparece al inicio";
+cards.prepend(msgTop);
 
+const msgBottom = document.createElement('div');
+msgBottom.textContent = "⬇️ Esto aparece al final";
+cards.append(msgBottom);
 
 
 
@@ -289,7 +328,15 @@ btnCreate.addEventListener('click', () => {
    - Pista: demoForm.addEventListener('submit', e => { e.preventDefault(); const fd = new FormData(e.target); ... })
 */
 // TODO Reactivo 23: capturar submit del form y manejar datos con FormData
+demoForm.addEventListener('submit', (e) => {
+   e.preventDefault(); 
 
+   const fd = new FormData(e.target);
+   console.log("Email:", fd.get('email'));
+   console.log("Mensaje:", fd.get('desc'));
+
+   demoForm.reset(); 
+});
 
 
 
@@ -299,7 +346,9 @@ btnCreate.addEventListener('click', () => {
    - Pista: element.addEventListener('click', handler, {once:true})
 */
 // TODO Reactivo 24: añadir listener con once:true
-
+submitBtn.addEventListener('click', () => {
+   alert("https://vt.tiktok.com/ZSyyY5y6p/");
+}, { once: true });
 
 
 
@@ -310,7 +359,25 @@ btnCreate.addEventListener('click', () => {
    - Pista: e.stopPropagation()
 */
 // TODO Reactivo 25: demostrar stopPropagation
+const contenedor = document.createElement('div');
+contenedor.textContent = "Contenedor (clic aquí) ";
+contenedor.style.padding = "15px";
+contenedor.style.border = "2px solid red";
 
+const botonInterno = document.createElement('button');
+botonInterno.textContent = "Botón interno";
+
+contenedor.appendChild(botonInterno);
+panel.appendChild(contenedor);
+
+contenedor.addEventListener('click', () => {
+   console.log("Click en el CONTENEDOR");
+});
+
+botonInterno.addEventListener('click', (e) => {
+   console.log("Click SOLO en el botón");
+   e.stopPropagation(); 
+});
 
 
 
@@ -320,8 +387,9 @@ btnCreate.addEventListener('click', () => {
    - Pista: const link = querySelector('#form-section'); link.outerHTML = '<button id="new-btn">Nuevo</button>';
 */
 // TODO Reactivo 27: usar outerHTML para reemplazar elemento
-
-
+// const formSection = document.querySelector('#form-section');
+// formSection.outerHTML = '<button id="new-btn">Nuevo elemento reemplazado con outerHTML</button>';
+// Comentar esta parte para que el mensaje único funcione o no jeje
 
 
 /* Extra
@@ -330,3 +398,10 @@ btnCreate.addEventListener('click', () => {
    - Pista: const parent = querySelector('#links'); parent.replaceChild(newNode, oldNode);
 */
 // TODO Reactivo 28: reemplazar un hijo con replaceChild
+const parent = document.querySelector('#links');
+const nuevoNodo = document.createElement('p');
+nuevoNodo.textContent = "Nodo reemplazado con replaceChild";
+
+if (parent.firstChild) {
+   parent.replaceChild(nuevoNodo, parent.firstChild);
+}
